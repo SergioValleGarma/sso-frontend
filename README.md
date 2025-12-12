@@ -1,0 +1,4 @@
+# en terminal
+npm run dev
+
+
