@@ -4,12 +4,11 @@ import api from '../api/axiosConfig';
 import { useNavigate } from 'react-router-dom';
 
 export default function Dashboard() {
-    const { user, logout } = useAuth();
+    const { user, logout, hasPermission } = useAuth(); // Importamos hasPermission
     const [secretData, setSecretData] = useState(null);
     const navigate = useNavigate();
 
     useEffect(() => {
-        // Probando que el token funciona
         api.get('/Secure')
             .then(res => setSecretData(res.data))
             .catch(err => console.error(err));
@@ -25,40 +24,46 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Tarjeta de Información de Usuario */}
                 <div className="bg-white p-6 rounded shadow border-l-4 border-blue-500">
                     <h2 className="text-xl font-bold mb-4">Tu Perfil</h2>
                     <p><strong>Rol:</strong> <span className="bg-yellow-100 px-2 py-1 rounded text-yellow-800">{user?.role}</span></p>
                     <p><strong>ID:</strong> {user?.id}</p>
-                    {user?.role === 'Admin' && (
-    <div className="mt-6 flex flex-wrap gap-4">
-        <button 
-            onClick={() => navigate('/admin/users')}
-            className="bg-purple-600 text-white px-6 py-3 rounded-lg shadow hover:bg-purple-700 font-bold flex items-center gap-2"
-        >
-            👥 Gestionar Usuarios
-        </button>
-        
-        <button 
-            onClick={() => navigate('/admin/roles')}
-            className="bg-indigo-600 text-white px-6 py-3 rounded-lg shadow hover:bg-indigo-700 font-bold flex items-center gap-2"
-        >
-            🛡️ Gestionar Roles
-        </button>
+                    
+                    <div className="mt-6 flex flex-wrap gap-4">
+                        
+                        {/* BOTÓN BASADO EN PERMISO: Cualquiera con 'Permissions.Users.View' lo ve */}
+                        {hasPermission('Permissions.Users.View') && (
+                            <button 
+                                onClick={() => navigate('/admin/users')}
+                                className="bg-purple-600 text-white px-6 py-3 rounded-lg shadow hover:bg-purple-700 font-bold flex items-center gap-2"
+                            >
+                                👥 Gestionar Usuarios
+                            </button>
+                        )}
+                        
+                        {/* ROLES Y PERMISOS: Usualmente reservado solo para el Admin global */}
+                        {user?.role === 'Admin' && (
+                            <>
+                                <button 
+                                    onClick={() => navigate('/admin/roles')}
+                                    className="bg-indigo-600 text-white px-6 py-3 rounded-lg shadow hover:bg-indigo-700 font-bold flex items-center gap-2"
+                                >
+                                    🛡️ Gestionar Roles
+                                </button>
 
-        <button 
-            onClick={() => navigate('/admin/permissions')}
-            className="bg-indigo-600 text-white px-6 py-3 rounded-lg shadow hover:bg-indigo-700 font-bold flex items-center gap-2"
-        >
-            🛡️ Gestionar Permisos
-        </button>
-    </div>
-)}
+                                <button 
+                                    onClick={() => navigate('/admin/permissions')}
+                                    className="bg-gray-700 text-white px-6 py-3 rounded-lg shadow hover:bg-gray-800 font-bold flex items-center gap-2"
+                                >
+                                    🔑 Catálogo Permisos
+                                </button>
+                            </>
+                        )}
+                    </div>
                 </div>
 
-                {/* Tarjeta de Datos Protegidos desde API */}
                 <div className="bg-white p-6 rounded shadow border-l-4 border-green-500">
-                    <h2 className="text-xl font-bold mb-4">Datos del Servidor (Secure API)</h2>
+                    <h2 className="text-xl font-bold mb-4">Datos del Servidor</h2>
                     {secretData ? (
                         <pre className="bg-gray-900 text-green-400 p-4 rounded text-sm overflow-auto">
                             {JSON.stringify(secretData, null, 2)}
