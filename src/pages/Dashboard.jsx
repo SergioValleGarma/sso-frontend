@@ -31,13 +31,29 @@ export default function Dashboard() {
                     <p><strong>Rol:</strong> <span className="bg-yellow-100 px-2 py-1 rounded text-yellow-800">{user?.role}</span></p>
                     <p><strong>ID:</strong> {user?.id}</p>
                     {user?.role === 'Admin' && (
-                        <button
-                            onClick={() => navigate('/admin/users')}
-                            className="mt-4 bg-purple-600 text-white px-4 py-2 rounded shadow hover:bg-purple-700"
-                        >
-                            Ir al Panel de Admin
-                        </button>
-                    )}
+    <div className="mt-6 flex flex-wrap gap-4">
+        <button 
+            onClick={() => navigate('/admin/users')}
+            className="bg-purple-600 text-white px-6 py-3 rounded-lg shadow hover:bg-purple-700 font-bold flex items-center gap-2"
+        >
+            👥 Gestionar Usuarios
+        </button>
+        
+        <button 
+            onClick={() => navigate('/admin/roles')}
+            className="bg-indigo-600 text-white px-6 py-3 rounded-lg shadow hover:bg-indigo-700 font-bold flex items-center gap-2"
+        >
+            🛡️ Gestionar Roles
+        </button>
+
+        <button 
+            onClick={() => navigate('/admin/permissions')}
+            className="bg-indigo-600 text-white px-6 py-3 rounded-lg shadow hover:bg-indigo-700 font-bold flex items-center gap-2"
+        >
+            🛡️ Gestionar Permisos
+        </button>
+    </div>
+)}
                 </div>
 
                 {/* Tarjeta de Datos Protegidos desde API */}
