@@ -7,6 +7,9 @@ npm run dev
 # docker en la carpeta SSO-frontend
 docker-compose up --build
 
+# url 
+http://localhost:5173/
+
 # credenciales de acceso
   "email": "admin@sistema.com",
   "password": "Admin123!",
