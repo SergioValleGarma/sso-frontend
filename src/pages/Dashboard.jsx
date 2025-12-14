@@ -57,6 +57,9 @@ export default function Dashboard() {
                                 >
                                     🔑 Catálogo Permisos
                                 </button>
+                                <button onClick={() => navigate('/setup-2fa')} className="bg-gray-800 text-white px-4 py-2 rounded mt-4">
+                                    🔐 Activar 2FA
+                                </button>
                             </>
                         )}
                     </div>

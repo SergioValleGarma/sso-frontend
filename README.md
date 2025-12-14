@@ -4,6 +4,9 @@ git clone https://github.com/SergioValleGarma/sso-frontend.git
 # en terminal
 npm run dev
 
+# docker en la carpeta SSO-frontend
+docker-compose up --build
+
 # credenciales de acceso
   "email": "admin@sistema.com",
   "password": "Admin123!",

@@ -9,6 +9,8 @@ import AdminRoles from './pages/AdminRoles';
 import RolePermissions from './pages/RolePermissions';
 import AdminPermissions from './pages/AdminPermissions';
 
+import Setup2FA from './pages/Setup2FA'; 
+
 function App() {
   return (
     <AuthProvider>
@@ -39,7 +41,8 @@ function App() {
           <Route path="/admin/permissions" element={
               <ProtectedRoute requiredRole="Admin"><AdminPermissions /></ProtectedRoute>
           } />
-
+          <Route path="/setup-2fa" element={
+            <ProtectedRoute><Setup2FA /></ProtectedRoute>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

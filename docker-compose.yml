@@ -1,0 +1,12 @@
+services:
+  frontend:
+    # Nombre de la imagen que creará
+    image: sso-frontend-img
+    # Ruta donde está el Dockerfile (punto = directorio actual)
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    # Mapeo de puertos: Host:Contenedor
+    ports:
+      - "5173:80"
+    container_name: mi-sso-frontend
